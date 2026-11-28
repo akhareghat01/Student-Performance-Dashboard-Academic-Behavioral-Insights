@@ -1,10 +1,7 @@
 # Student Performance Dashboard -- Academic & Behavioral Insights
 
-**Author:** Armin Khareghat\
-**Tool:** Microsoft Power BI Desktop\
-**Report pages:** 3
 
-## 1. Project Overview
+## Project Overview
 
 The Student Performance Dashboard is an interactive Power BI report for
 exploring students' academic scores, attendance, and behavior records
@@ -19,7 +16,7 @@ across classes, sections, subjects, and terms.
 -   Support student-level analysis and report navigation.
 -   Document the project for GitHub submission.
 
-## 2. Dataset Description
+##  Dataset Description
 
   -----------------------------------------------------------------------
   CSV file                Main columns            Purpose
@@ -58,7 +55,7 @@ Student_Performance_Dashboard/
 Keep the CSV files with the PBIX if the report uses local file paths.
 Update source paths when opening the project on another computer.
 
-## 3. Data Cleaning and Modeling
+##  Data Cleaning and Modeling
 
 Data is imported through Power BI's Text/CSV connector and prepared in
 Power Query.
@@ -92,12 +89,12 @@ flowchart TD
 one side of each relationship. If it contains duplicates, resolve them
 before creating one-to-many relationships.
 
-## 4. DAX Measures
+##  DAX Measures
 
 Create the following measures in the indicated tables. Column names must
 match the imported model.
 
-### 4.1 Percentage Score --- `Scores`
+###  Percentage Score --- `Scores`
 
 ``` dax
 % Score =
@@ -110,14 +107,14 @@ DIVIDE(
 
 Format as Percentage.
 
-### 4.2 Average Score --- `Scores`
+###  Average Score --- `Scores`
 
 ``` dax
 Average Score =
 AVERAGE(Scores[Score])
 ```
 
-### 4.3 Attendance Percentage --- `Attendance`
+###  Attendance Percentage --- `Attendance`
 
 ``` dax
 Attendance % =
@@ -134,14 +131,14 @@ DIVIDE(
 Format as Percentage. This calculation treats each attendance row as one
 attendance record.
 
-### 4.4 Behavior Count --- `Behavior`
+### Behavior Count --- `Behavior`
 
 ``` dax
 Behavior Count =
 COUNTROWS(Behavior)
 ```
 
-### 4.5 Performance Category --- `Scores`
+###  Performance Category --- `Scores`
 
 ``` dax
 Performance Category =
@@ -157,14 +154,14 @@ The measure classifies percentage scores as High (80% or above), Medium
 (40% to below 80%), or Low (below 40%), based on the current visual
 filter context.
 
-### 4.6 Total Students --- `Students`
+###  Total Students --- `Students`
 
 ``` dax
 Total Students =
 DISTINCTCOUNT(Students[StudentID])
 ```
 
-## 5. Report Pages and Visualizations
+##  Report Pages and Visualizations
 
 ### Page 1 --- Academic Overview
 
@@ -236,7 +233,7 @@ The page is intended to be opened through a StudentID drillthrough
 action. Add `Students[StudentID]` to the Drill-through filters well and
 test that the selected student's records are filtered correctly.
 
-## 6. Interactivity
+##  Interactivity
 
 The exam specification requests: - **Slicers:** Class, Section, Subject,
 and Term. - **Drillthrough:** Individual student profile. -
@@ -283,7 +280,7 @@ Create a tooltip page, enable **Allow use as tooltip** in page
 information, add relevant KPI cards or a small chart, and assign the
 tooltip page to the required visual.
 
-## 7. End-to-End Workflow
+## End-to-End Workflow
 
 ``` mermaid
 flowchart TD
@@ -302,7 +299,7 @@ flowchart TD
     A --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K --> L
 ```
 
-## 8. Final Submission Checklist
+## Final Submission Checklist
 
 -   [ ] All four CSV files are loaded.
 -   [ ] Data types, blank rows, errors, and missing values are reviewed.
@@ -317,7 +314,7 @@ flowchart TD
 -   [ ] The PBIX file opens and refreshes successfully.
 -   [ ] README, PBIX, datasets, and screenshots are included in GitHub.
 
-## 9. Screenshots
+##  Screenshots
 
 Save the report images in the `Screenshots/` folder using these
 filenames:
@@ -328,7 +325,7 @@ filenames:
 ![Student Profile](Screenshots/page-3-student-profile.png)
 ```
 
-## 10. Tools and Technologies
+##  Tools and Technologies
 
 -   Microsoft Power BI Desktop
 -   Power Query
@@ -337,11 +334,16 @@ filenames:
 -   Git and GitHub
 -   Mermaid flowcharts
 
-## 11. Author
+##  Author
 
 **Armin Khareghat**
 
 *Student Performance Dashboard --- Academic & Behavioral Insights.*
+
+**Tool:** Microsoft Power BI Desktop
+
+**Report pages:** 3
+
 
 ------------------------------------------------------------------------
 
